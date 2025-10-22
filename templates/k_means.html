@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K-Means Clustering</title>
+
+    <!-- Tailwind CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@0.7.4/dist/tailwind.min.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylesheets/kmeans.css') }}" />
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <script src="{{ url_for('static', filename='javascript/linearregression.js') }}"></script>
+</head>
+
+<body>
+    <nav class="main-nav">
+        <a href="{{ url_for('index') }}" class="logo">CRIME ANALYSIS</a>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Feedback</a></li>
+        </ul>
+        <div class="second-nav">
+            <span class="section-title">K-MEANS CLUSTERING</span>
+        </div>
+    </nav>
+
+    <main>
+        <div class="content-wrapper">
+            <section class="card input-section">
+                <p class="input-header"><strong>Enter the Following Details:</strong></p>
+
+                <form action="{{ url_for('KMeansanalysis') }}" method="post" class="form-container">
+                    <div class="select-group">
+                        <div class="select-wrapper">
+                            <label for="state_input1">State:</label>
+                            <select id="state_input1" name="state_input"></select>
+                        </div>
+                        <div class="select-wrapper">
+                            <label for="district_input1">District:</label>
+                            <select id="district_input1" name="district_input">
+                                <option disabled selected>Select District</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="cluster-display">
+                        <label for="cluster-text"><strong>CLUSTER:</strong></label>
+                        <p id="cluster-text" class="cluster-text"><strong>{{ prediction_text0 }}</strong></p>
+                    </div>
+
+                    <button type="submit" class="submit-button">Submit</button>
+                </form>
+            </section>
+
+            <aside class="legend">
+                <div class="legend-item high-crime">
+                    <span class="color-box"></span>
+                    <p>High Crime Area</p>
+                </div>
+                <div class="legend-item medium-crime">
+                    <span class="color-box"></span>
+                    <p>Medium Crime Area</p>
+                </div>
+                <div class="legend-item low-crime">
+                    <span class="color-box"></span>
+                    <p>Low Crime Area</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        // call existing state/district population functions
+        populateStates("state_input1", "district_input1");
+        changecolor();
+
+        // dynamic background updater — maps keywords to gradients
+        function updateDynamicBackground() {
+            const el = document.getElementById('cluster-text');
+            if (!el) return;
+            const val = el.textContent.trim().toLowerCase();
+            const body = document.body;
+
+            // clear previous bg classes
+            body.classList.remove('bg-high-strong', 'bg-medium-strong', 'bg-low-strong');
+            el.classList.remove('cluster-bg-high', 'cluster-bg-medium', 'cluster-bg-low');
+
+            if (val.includes('high') || val.includes('red')) {
+                body.classList.add('bg-high-strong');
+                el.classList.add('cluster-bg-high');
+            } else if (val.includes('medium') || val.includes('orange')) {
+                body.classList.add('bg-medium-strong');
+                el.classList.add('cluster-bg-medium');
+            } else if (val.includes('low') || val.includes('green')) {
+                body.classList.add('bg-low-strong');
+                el.classList.add('cluster-bg-low');
+            } else {
+                // no cluster — optionally remove special styling
+            }
+        }
+
+        // run on load
+        updateDynamicBackground();
+
+        // observe changes to cluster-text (handles async updates)
+        const target = document.getElementById('cluster-text');
+        if (target && window.MutationObserver) {
+            const mo = new MutationObserver(() => updateDynamicBackground());
+            mo.observe(target, { childList: true, subtree: true, characterData: true });
+        }
+    </script>
+</body>
+
+</html>

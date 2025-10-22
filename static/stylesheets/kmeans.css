@@ -1,0 +1,488 @@
+/* ==========================================================================
+   RESET AND BASE STYLES
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+    /* use the nav height variable so it's consistent and easier to tweak */
+    padding-top: calc(var(--nav-height, 80px) + 20px); /* Nav height + buffer */
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+
+h2,
+.section-title,
+.input-header,
+.legend h3 {
+    color: #1a2a6c;
+    font-weight: 600;
+    text-align: center;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+.section-title {
+    /* softer, low-contrast pill background */
+    display: inline-block;
+    background: linear-gradient(90deg, rgba(167, 81, 81 , 0.3), rgb(75, 34, 34 ,  0.3));
+    color: #dbe9ff;                   /* soft, readable text color */
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;            /* pill */
+    border: 1px solid rgba(255,255,255,0.04);
+    box-shadow: 0 6px 12px rgba(15, 23, 42, 0.06); /* slightly reduced shadow */
+    transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s;
+}
+
+/* lift slightly on hover/focus for affordance */
+.section-title:hover,
+.section-title:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+    cursor: default;
+}
+
+/* keyboard focus visible for accessibility */
+.section-title:focus-visible {
+    outline: 3px solid rgba(99, 102, 241, 0.14);
+    outline-offset: 3px;
+}
+
+/* scale down on small screens so nav stays balanced */
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 0.95rem;
+        padding: 0.35rem 0.6rem;
+        letter-spacing: 1px;
+    }
+}
+
+label.logo,
+label.log,
+label.pagename {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-family: inherit;
+    padding: 0;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Scoped/neutral label styles — removed global left margin which caused layout issues */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #444;
+}
+
+/* If you need form labels indented for specific layout, target them explicitly */
+.form-container label {
+    margin-left: 0; /* keep form labels aligned with form controls */
+}
+
+.text-blue-500 {
+    color: #3b82f6 !important;
+}
+
+.leading-relaxed {
+    color: #64748b;
+}
+
+/* ==========================================================================
+   NAVIGATION
+   ========================================================================== */
+
+/* add a CSS variable for nav height so layout can adapt */
+:root {
+    --nav-height: 80px;
+}
+
+.main-nav,
+.main,
+nav.main {
+    /* muted, low-contrast navy gradient */
+    background: linear-gradient(180deg, rgba(43,59,85,0.95) 0%, rgba(36,51,66,0.95) 100%);
+    color: #eef2f7;
+    padding: 0.75rem 1.25rem;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    height: var(--nav-height);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* logo and links use softer tones for less contrast */
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #eef6ff;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
+}
+
+.nav-links li {
+    margin-left: 1.5rem;
+    line-height: 80px;
+}
+
+.nav-links a {
+    color: rgba(255,255,255,0.9);
+    text-decoration: none;
+    transition: color 0.2s ease;
+    padding: 0.5rem 0;
+    position: relative;
+}
+
+/* subtle hover instead of bright yellow */
+.nav-links a:hover {
+    color: #ffffff;
+    opacity: 0.95;
+}
+
+/* soft underline on hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: rgba(255,255,255,0.12);
+    transition: width 0.25s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   MAIN CONTENT & LAYOUT
+   ========================================================================== */
+
+.content-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    flex-wrap: wrap;
+}
+
+.input-section {
+    flex: 2;
+    background: white;
+    border-radius: 10px;
+    padding: 3rem 4rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    border-left: 2px solid #e2e8f0;
+    max-width: 600px;
+    margin: 0 auto;
+    min-width: 300px;
+}
+
+.input-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-left-color: #3b82f6 !important;
+}
+
+.input-header {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #1a2a6c;
+    text-align: center;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.select-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.select-wrapper {
+    flex: 1;
+    min-width: 200px;
+}
+
+select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
+    background-color: transparent;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+    position: relative;
+    overflow: hidden;
+    /* replaced the invalid "0 2px" with a subtle shadow */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Make focus clearer and maintain good contrast */
+select:focus,
+select:hover {
+    outline: none;
+    border-color: #1a2a6c;
+    box-shadow: 0 0 0 4px rgba(26, 42, 108, 0.08);
+    background: #ffffff; /* keep controls light for readability */
+    color: inherit;
+}
+
+option.sel {
+    color: #222222;
+    background: #bbbbbb;
+}
+
+button.submit-button {
+    background: linear-gradient(135deg, #1a2a6c, #2a3a7c);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 1.5rem auto 0;
+    box-shadow: 0 4px 6px rgba(26, 42, 108, 0.2);
+    display: block;
+}
+
+/* add an accessible focus-visible outline for keyboard users */
+button.submit-button:focus-visible {
+    outline: 3px solid rgba(59, 130, 246, 0.35);
+    outline-offset: 2px;
+}
+
+button.submit-button:hover {
+    background: linear-gradient(135deg, #344a99, #2a3679);
+    box-shadow: 0 8px 14px rgba(26, 42, 108, 0.4);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+button.submit-button:active {
+    transform: translateY(0);
+}
+
+.cluster-display {
+    margin: 1rem 0;
+    text-align: center;
+}
+
+.cluster-display label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    color: #444;
+}
+
+.cluster-text {
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    font-weight: 700;
+    transition: background 0.5s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.red-zone {
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 5px solid #c62828;
+}
+
+.orange-zone {
+    background-color: #fff3e0;
+    color: #ef6c00;
+    border-left: 5px solid #ef6c00;
+}
+
+.green-zone {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 5px solid #2e7d32;
+}
+
+/* ==========================================================================
+   LEGEND
+   ========================================================================== */
+
+.legend {
+    flex: 1;
+    background: #ffffffcc;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    align-self: flex-start;
+    max-width: 300px;
+    margin: 0 auto; /* reset top margin for side-by-side layout */
+    min-width: 250px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.8rem;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.legend-item:hover {
+    background-color: #f9f9f9;
+}
+
+.color-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 3px;
+    margin-right: 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.high-crime .color-box {
+    background-color: #c62828;
+}
+
+.medium-crime .color-box {
+    background-color: #ef6c00;
+}
+
+.low-crime .color-box {
+    background-color: #2e7d32;
+}
+
+.legend-item p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    main {
+        padding-top: 120px;
+    }
+
+    .content-wrapper {
+        flex-direction: column;
+        margin: 2rem 1rem;
+    }
+
+    .input-section, .legend {
+        max-width: 90vw;
+        min-width: auto;
+        margin: 0 auto 2rem auto;
+    }
+}
+
+/* add smooth transitions for page bg and cluster block */
+body {
+    transition: background 0.6s ease;
+}
+
+/* dynamic page background "strong" variants (applies to body) */
+.bg-high-strong {
+    background: linear-gradient(135deg, #fff1f0 0%, #ffd1d1 50%, #ff8a80 100%);
+    color: #3b0b0b;
+}
+.bg-medium-strong {
+    background: linear-gradient(135deg, #fffaf0 0%, #ffe8b3 50%, #ffb74d 100%);
+    color: #4b2b00;
+}
+.bg-low-strong {
+    background: linear-gradient(135deg, #eefbe8 0%, #c8f7d1 50%, #66bb6a 100%);
+    color: #06320a;
+}
+
+/* cluster-text gradient variants (applies to the small cluster block) */
+.cluster-text {
+    padding: 1rem;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    font-weight: 700;
+    transition: background 0.5s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* lighter cluster backgrounds */
+.cluster-bg-high {
+    background: linear-gradient(135deg, #ffdede 0%, #ffb3b3 100%);
+    color: #6a0202;
+}
+.cluster-bg-medium {
+    background: linear-gradient(135deg, #fff3db 0%, #ffd7a8 100%);
+    color: #5a3300;
+}
+.cluster-bg-low {
+    background: linear-gradient(135deg, #eaffef 0%, #c7f3d4 100%);
+    color: #08421b;
+}
+
+/* ensure text remains readable when body color changes */
+.main-nav,
+.logo,
+.nav-links a,
+.section-title {
+    transition: color 0.3s ease;
+}
